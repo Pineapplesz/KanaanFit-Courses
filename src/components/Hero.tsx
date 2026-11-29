@@ -11,7 +11,7 @@ const Hero = () => {
     description:
       "Авторские тренировочные программы и персональная реабилитация от дипломированного специалиста. Безопасные нагрузки при грыжах, протрузиях и сидячем образе жизни.",
     buttonPrimary: "Вырать курс",
-    buttonPrimaryHref: "/courses",
+    buttonPrimaryHref: "#courses",
     buttonSecondary: "Записать на тренировку",
     buttonSecondaryHref: "/booking",
     image: "/image/Hero.JPG",
