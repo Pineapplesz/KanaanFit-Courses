@@ -58,7 +58,7 @@ export default async function DashboardPage() {
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 max-w-6xl">
       <div className="flex flex-col gap-10">
         {/* 1. UPPER BLOCK - USER INFO*/}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl bg-secondary/50 border border-border/60">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl bg-secondary/50 border border-border/60">
           <div className="flex items-center gap-4 sm:gap-5">
             <Avatar className="h-16 w-16 sm:h-20 sm:w-20 border-2 border-emerald-500/20 shadow-sm">
               <AvatarImage src={user.image || ""} alt={user.name || "User"} />
@@ -66,15 +66,15 @@ export default async function DashboardPage() {
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-col xl:flex-row items-start xl:items-center gap-2">
                 <h1 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">
                   Привет, {user.name?.split(" ")[0] || "Спортсмен"}! 👋
                 </h1>
                 {user.role === "ADMIN" && (
                   <Badge
                     variant="outline"
-                    className="border-emerald-500/40 text-emerald-600 bg-emerald-500/10"
+                    className="border-emerald-500/40 text-emerald-600 bg-emerald-500/10 "
                   >
                     Администратор
                   </Badge>
@@ -85,17 +85,31 @@ export default async function DashboardPage() {
               </p>
             </div>
           </div>
-
-          <Button
-            asChild
-            variant="outline"
-            className="rounded-xl border-border/80"
-          >
-            <Link href="/#courses">
-              <Dumbbell className="mr-2 h-4 w-4 text-emerald-600" />
-              Каталог программ
-            </Link>
-          </Button>
+          {/* ADMIN PANEL */}
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            {user.role == "ADMIN" && (
+              <Button
+                asChild
+                variant="outline"
+                className="rounded-xl border-border/80"
+              >
+                <Link href="/admin">
+                  <ShieldCheck className="mr-2 h-4 w-4 text-emerald-600" />
+                  Admin panel
+                </Link>
+              </Button>
+            )}
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-xl border-border/80"
+            >
+              <Link href="/#courses">
+                <Dumbbell className="mr-2 h-4 w-4 text-emerald-600" />
+                Каталог программ
+              </Link>
+            </Button>
+          </div>
         </div>
 
         {/* 2. PROGRAMMS */}
