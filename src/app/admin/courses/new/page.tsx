@@ -26,7 +26,6 @@ export default function NewCoursePage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<CourseInput>({
     resolver: zodResolver(CourseCreateSchema),
@@ -39,18 +38,6 @@ export default function NewCoursePage() {
       isPublished: false,
     },
   });
-
-  const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const title = e.target.value;
-    setValue("title", title);
-
-    const autoSlug = title
-      .toLowerCase()
-      .replace(/[^a-z0-9а-яё\s-]/gi, "")
-      .trim()
-      .replace(/\s+/g, "-");
-    setValue("slug", autoSlug, { shouldValidate: true });
-  };
 
   const onSubmit = async (data: CourseInput) => {
     setErrorMessage(null);
@@ -112,7 +99,6 @@ export default function NewCoursePage() {
                 </label>
                 <Input
                   {...register("title")}
-                  onChange={handleTitleChange}
                   placeholder="Здоровая шея и грудной отдел"
                   className="rounded-xl h-11"
                   disabled={isSubmitting}
@@ -173,9 +159,9 @@ export default function NewCoursePage() {
                     Цена (в €)
                   </label>
                   <Input
-                    {...register("price")}
+                    {...register("price", { valueAsNumber: true })}
                     type="number"
-                    step="0.01"
+                    step="1.00"
                     placeholder="49"
                     className="rounded-xl h-11"
                     disabled={isSubmitting}

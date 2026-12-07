@@ -58,11 +58,9 @@ export const CourseCreateSchema = z.object({
     .string()
     .trim()
     .min(10, { message: "Описание должно содержать минимум 10 символов" }),
-  price: z.coerce
-    .number()
-    .min(0, { message: "Цена не может быть отрицательной" }),
+  price: z.number().min(0, { message: "Цена не может быть отрицательной" }),
   imageUrl: z.string().trim().optional(),
-  isPublished: z.boolean().default(false),
+  isPublished: z.boolean(),
 });
 
 export type CourseInput = z.infer<typeof CourseCreateSchema>;
