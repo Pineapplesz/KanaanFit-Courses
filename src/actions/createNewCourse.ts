@@ -21,7 +21,7 @@ export async function createCourse(values: CourseInput) {
     return { error: "У вас нет прав администратора" };
   }
 
-  // 2. Валидация Zod на сервере
+  // ZOD VALIDATION
   const validatedFields = CourseCreateSchema.safeParse(values);
 
   if (!validatedFields.success) {
@@ -32,7 +32,7 @@ export async function createCourse(values: CourseInput) {
     validatedFields.data;
 
   try {
-    // 3. Проверяем, свободен ли такой слаг в базе
+    // SLUG ALREADY EXIST?
     const existingCourse = await db.course.findUnique({
       where: { slug },
     });
@@ -43,7 +43,7 @@ export async function createCourse(values: CourseInput) {
       };
     }
 
-    // 4. Создаем курс в Neon
+    // CREATE NEW COURSE
     await db.course.create({
       data: {
         title,
@@ -55,7 +55,7 @@ export async function createCourse(values: CourseInput) {
       },
     });
 
-    // 5. Очищаем кэш Next.js, чтобы новый курс мгновенно появился и в админке, и на главной
+    // CLEARING CACHE
     revalidatePath("/admin");
     revalidatePath("/");
 
