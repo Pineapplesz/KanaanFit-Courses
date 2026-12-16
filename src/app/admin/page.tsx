@@ -108,7 +108,6 @@ export default async function AdminPage() {
                       <span>Куплен: {course._count.purchases} раз</span>
                     </div>
 
-                    {/* КНОПКИ УПРАВЛЕНИЯ КУРСОМ */}
                     <div className="grid grid-cols-2 gap-2 pt-2">
                       <Button
                         asChild
