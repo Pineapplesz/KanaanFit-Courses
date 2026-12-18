@@ -17,7 +17,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { CourseCreateSchema, type CourseInput } from "@/lib/schemas";
-import { createCourse } from "@/actions/createNewCourse";
+import { createCourse } from "@/actions/createCourse";
 
 export default function NewCoursePage() {
   const router = useRouter();

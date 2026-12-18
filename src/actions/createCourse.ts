@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { CourseCreateSchema, type CourseInput } from "@/lib/schemas";
 
 export async function createCourse(values: CourseInput) {
-  // 1. ADMIN CHECK
+  // ADMIN CHECK
   const session = await auth();
 
   if (!session?.user?.email) {
