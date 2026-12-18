@@ -64,3 +64,18 @@ export const CourseCreateSchema = z.object({
 });
 
 export type CourseInput = z.infer<typeof CourseCreateSchema>;
+
+//NEW LESSON FOR COURSE SCHEMA
+export const LessonSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, { message: "Название урока должно быть не менее 2 символов" }),
+  description: z.string().trim().optional(),
+  videoUrl: z.string().trim().url({
+    message: "Введите корректную ссылку на видео (например: https://...)",
+  }),
+  isFree: z.boolean(),
+});
+
+export type LessonInput = z.infer<typeof LessonSchema>;
