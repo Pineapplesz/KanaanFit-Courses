@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -15,7 +15,7 @@ export default async function EditCoursePage({ params }: EditCoursePageProps) {
   const session = await auth();
 
   if (!session?.user?.email) {
-    return { error: "Не авторизован" };
+    redirect("/login");
   }
 
   const user = await db.user.findUnique({
@@ -23,7 +23,7 @@ export default async function EditCoursePage({ params }: EditCoursePageProps) {
   });
 
   if (user?.role !== "ADMIN") {
-    return { error: "У вас нет прав администратора" };
+    redirect("/");
   }
 
   const { id } = await params;
