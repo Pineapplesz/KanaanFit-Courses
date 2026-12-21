@@ -186,14 +186,14 @@ export default function LessonsManager({
         </h2>
 
         {initialLessons.length > 0 ? (
-          initialLessons.map((lesson) => (
+          initialLessons.map((lesson, index) => (
             <div
               key={lesson.id}
               className="flex items-center justify-between p-4 rounded-2xl border border-border/60 bg-background shadow-sm hover:border-border transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
-                  {lesson.position}
+                  {index + 1}
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="font-semibold text-sm text-foreground truncate">
