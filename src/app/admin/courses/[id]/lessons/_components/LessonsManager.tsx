@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Lesson } from "@prisma/client";
@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { LessonSchema, type LessonInput } from "@/lib/schemas";
 import { createLesson } from "@/actions/createLesson";
 import { deleteLesson } from "@/actions/deleteLesson";
+import { useRouter } from "next/navigation";
 
 export default function LessonsManager({
   courseId,
@@ -29,11 +30,12 @@ export default function LessonsManager({
 }) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const router = useRouter();
 
   const {
     register,
     handleSubmit,
-
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LessonInput>({
     resolver: zodResolver(LessonSchema),
@@ -54,6 +56,12 @@ export default function LessonsManager({
       setErrorMessage(res.error);
       return;
     }
+
+    setValue("title", "");
+    setValue("description", "");
+    setValue("videoUrl", "");
+    setValue("isFree", false);
+    router.refresh();
   };
 
   // REMOVE LESSON
@@ -104,7 +112,6 @@ export default function LessonsManager({
                   {...register("title")}
                   placeholder="День 1: Мягкая разминка шеи"
                   className="rounded-xl h-10 text-sm"
-                  disabled={isSubmitting}
                 />
                 {errors.title && (
                   <span className="text-destructive text-xs">
@@ -121,7 +128,6 @@ export default function LessonsManager({
                   {...register("videoUrl")}
                   placeholder="https://youtu.be/..."
                   className="rounded-xl h-10 text-sm"
-                  disabled={isSubmitting}
                 />
                 {errors.videoUrl && (
                   <span className="text-destructive text-xs">
@@ -137,7 +143,6 @@ export default function LessonsManager({
                 <textarea
                   {...register("description")}
                   rows={3}
-                  disabled={isSubmitting}
                   placeholder="Какие упражнения делаем, на что обратить внимание..."
                   className="w-full rounded-xl border border-input bg-background p-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 />
@@ -149,7 +154,6 @@ export default function LessonsManager({
                   type="checkbox"
                   id="isFree"
                   className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
-                  disabled={isSubmitting}
                 />
                 <label
                   htmlFor="isFree"

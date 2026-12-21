@@ -72,7 +72,7 @@ const Hero = () => {
             alt={HERO_LINKS.imageAlt}
             src={HERO_LINKS.image}
             fill
-            priority
+            loading="eager"
             sizes="(max-width: 768px) 100vw, 420px"
             className="object-cover object-top"
           />
