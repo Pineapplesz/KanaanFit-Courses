@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Lesson } from "@prisma/client";
@@ -20,6 +20,7 @@ import { LessonSchema, type LessonInput } from "@/lib/schemas";
 import { createLesson } from "@/actions/createLesson";
 import { deleteLesson } from "@/actions/deleteLesson";
 import { useRouter } from "next/navigation";
+import EditLessonModal from "./EditLessonModal";
 
 export default function LessonsManager({
   courseId,
@@ -75,6 +76,7 @@ export default function LessonsManager({
       setErrorMessage(res.error);
     }
     setDeletingId(null);
+    router.refresh();
   };
 
   return (
@@ -189,7 +191,7 @@ export default function LessonsManager({
           initialLessons.map((lesson, index) => (
             <div
               key={lesson.id}
-              className="flex items-center justify-between p-4 rounded-2xl border border-border/60 bg-background shadow-sm hover:border-border transition-all"
+              className="flex items-center flex-wrap sm:flex-nowrap gap-3 sm:gap-0 justify-between p-4 rounded-2xl border border-border/60 bg-background shadow-sm hover:border-border transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
@@ -208,7 +210,7 @@ export default function LessonsManager({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0 ml-2">
+              <div className="flex items-center gap-2.5 shrink-0 ml-2">
                 {lesson.isFree ? (
                   <Badge
                     variant="outline"
@@ -221,7 +223,7 @@ export default function LessonsManager({
                     Закрытый
                   </Badge>
                 )}
-
+                <EditLessonModal lesson={lesson} courseId={lesson.courseId} />
                 <Button
                   type="button"
                   variant="ghost"
