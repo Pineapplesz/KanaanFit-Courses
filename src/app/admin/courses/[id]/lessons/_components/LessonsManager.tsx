@@ -4,7 +4,14 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Lesson } from "@prisma/client";
-import { AlertCircle, Loader2Icon, Trash2, Plus } from "lucide-react";
+import {
+  AlertCircle,
+  Loader2Icon,
+  Trash2,
+  Plus,
+  ChevronUp,
+  ChevronDown,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +28,7 @@ import { createLesson } from "@/actions/createLesson";
 import { deleteLesson } from "@/actions/deleteLesson";
 import { useRouter } from "next/navigation";
 import EditLessonModal from "./EditLessonModal";
+import { moveLesson } from "@/actions/moveLesson";
 
 export default function LessonsManager({
   courseId,
@@ -32,6 +40,7 @@ export default function LessonsManager({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const router = useRouter();
+  const [isMoving, setIsMoving] = useState(false);
 
   const {
     register,
@@ -77,6 +86,21 @@ export default function LessonsManager({
     }
     setDeletingId(null);
     router.refresh();
+  };
+
+  // MOVE LESSON
+  const handleMove = async (lessonId: string, direction: "up" | "down") => {
+    setIsMoving(true);
+    setErrorMessage(null);
+
+    const res = await moveLesson(courseId, lessonId, direction);
+
+    if (res.error) {
+      setErrorMessage(res.error);
+    } else {
+      router.refresh();
+    }
+    setIsMoving(false);
   };
 
   return (
@@ -194,6 +218,29 @@ export default function LessonsManager({
               className="flex items-center flex-wrap sm:flex-nowrap gap-3 sm:gap-0 justify-between p-4 rounded-2xl border border-border/60 bg-background shadow-sm hover:border-border transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
+                <div className="flex flex-col gap-0.5 shrink-0">
+                  <button
+                    type="button"
+                    // first lesson can't move up
+                    disabled={index === 0 || isMoving}
+                    onClick={() => handleMove(lesson.id, "up")}
+                    className="p-0.5 text-muted-foreground hover:text-emerald-600 disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    aria-label="Переместить вверх"
+                  >
+                    <ChevronUp className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    // last lesson can't move dawn
+                    disabled={index === initialLessons.length - 1 || isMoving}
+                    onClick={() => handleMove(lesson.id, "down")}
+                    className="p-0.5 text-muted-foreground hover:text-emerald-600 disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    aria-label="Переместить вниз"
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </div>
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0">
                   {index + 1}
                 </div>
